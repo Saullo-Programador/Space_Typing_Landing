@@ -1,0 +1,196 @@
+<section id="demo" class="demo-section">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="eyebrow">Demo interativa</span>
+      <h2 class="section-title">Sinta o ritmo. <span class="grad">Digite para destruir.</span></h2>
+      <p class="section-sub">
+        Uma amostra do jogo, direto no navegador. Inicie o treino, use o teclado e acompanhe
+        pontuação, combo, precisão e PPM em tempo real.
+      </p>
+    </div>
+
+    <div class="demo-panel panel" appReveal="80">
+      <div class="console-bar">
+        <div class="console-id">
+          <span class="console-dot" aria-hidden="true"></span>
+          <span class="mono">DEMO 01 // TREINO LIVRE</span>
+        </div>
+        <div class="console-actions">
+          <span class="console-status mono" [class.online]="running()">
+            <i aria-hidden="true"></i>{{ running() ? 'EM COMBATE' : 'EM ESPERA' }}
+          </span>
+          <button class="console-stop" type="button" (click)="stopGame()" [disabled]="!running()">
+            Encerrar
+          </button>
+        </div>
+      </div>
+
+      <div class="demo-hud">
+        <div class="metric">
+          <span>Pontos</span>
+          <strong class="mono">{{ scoreLabel() }}</strong>
+        </div>
+        <div class="metric metric-combo">
+          <span>Combo</span>
+          <strong class="mono">×{{ combo() }}</strong>
+        </div>
+        <div class="metric">
+          <span>Precisão</span>
+          <strong class="mono">{{ precision() }}<small>%</small></strong>
+        </div>
+        <div class="metric">
+          <span>PPM</span>
+          <strong class="mono">{{ ppm() }}</strong>
+        </div>
+        <div class="metric metric-lives">
+          <span>Vidas</span>
+          <strong class="lives" aria-label="{{ lives() }} de 3 vidas">
+            @for (alive of lifeSlots(); track $index) {
+              <i [class.off]="!alive">◆</i>
+            }
+          </strong>
+        </div>
+      </div>
+
+      <div
+        class="arena"
+        [class.is-error]="flash() === 'error'"
+        [class.is-ok]="flash() === 'ok'"
+        (click)="focusInput()"
+      >
+        <div class="arena-stars" aria-hidden="true"></div>
+        <div class="arena-grid" aria-hidden="true"></div>
+        <div class="arena-horizon" aria-hidden="true"></div>
+
+        @if (activeTarget(); as active) {
+          <svg class="aim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="50" y1="82" [attr.x2]="active.x" [attr.y2]="activeY()" />
+          </svg>
+        }
+
+        @for (target of targets(); track target.id) {
+          <div
+            class="target"
+            [class.is-hit]="target.hit"
+            [class.is-active]="target.id === activeId()"
+            [style.left.%]="target.x"
+            [style.top.%]="9 + target.progress * 30"
+            [style.--ship]="target.color"
+          >
+            <span class="target-word mono">
+              @if (target.id === activeId()) {
+                <b>{{ typedPart(target) }}</b>{{ restPart(target) }}
+              } @else {
+                {{ target.word }}
+              }
+            </span>
+            <span class="target-ship">
+              <app-ship-icon [kind]="target.kind" [color]="target.color" />
+            </span>
+            <span class="target-bar" aria-hidden="true">
+              <i [style.width.%]="target.progress * 100"></i>
+            </span>
+            <span class="boom" aria-hidden="true">
+              @for (particle of [1, 2, 3, 4, 5, 6]; track particle) {
+                <i></i>
+              }
+            </span>
+          </div>
+        }
+
+        <div class="player-zone" aria-hidden="true">
+          <span class="player-shield"></span>
+          <span class="player-craft">
+            <app-ship-icon kind="avancada" color="#39e7ff" />
+          </span>
+          <span class="player-tag mono">SUA NAVE</span>
+        </div>
+
+        @if (!running()) {
+          <div class="arena-overlay">
+            <div class="overlay-card">
+              @if (lives() === 0) {
+                <span class="overlay-eyebrow mono">RELATÓRIO DE MISSÃO</span>
+                <h3>Treino encerrado</h3>
+                <p>Sua nave foi atingida três vezes. Ajuste a mira e tente bater seu recorde.</p>
+                <div class="results">
+                  <div>
+                    <strong class="mono">{{ destroyed() }}</strong>
+                    <span>naves</span>
+                  </div>
+                  <div>
+                    <strong class="mono">{{ scoreLabel() }}</strong>
+                    <span>pontos</span>
+                  </div>
+                  <div>
+                    <strong class="mono">{{ precision() }}%</strong>
+                    <span>precisão</span>
+                  </div>
+                  <div>
+                    <strong class="mono">×{{ bestCombo() }}</strong>
+                    <span>melhor combo</span>
+                  </div>
+                </div>
+                <button class="btn btn-primary" type="button" (click)="startGame()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Jogar novamente
+                </button>
+              } @else {
+                <span class="overlay-eyebrow mono">SALA DE TREINO</span>
+                <h3>Pronto para o primeiro disparo?</h3>
+                <p>
+                  Digite a palavra exibida em cada nave para destruí-la. Acertos seguidos
+                  aumentam o combo. Você tem <strong>3 vidas</strong> — e aqui é só treino.
+                </p>
+                <button class="btn btn-primary" type="button" (click)="startGame()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m8 5 11 7-11 7V5Z" fill="currentColor" />
+                  </svg>
+                  Iniciar treino
+                </button>
+                <span class="overlay-hint mono">Teclado ou toque no campo abaixo</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="console-input" [class.is-running]="running()">
+        <span class="console-prompt mono" aria-hidden="true">&gt;_</span>
+        <label class="sr-only" for="demo-typing">Digite a palavra da nave inimiga</label>
+        <input
+          #typeInput
+          id="demo-typing"
+          class="mono"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          [value]="typed()"
+          [disabled]="!running()"
+          [placeholder]="running() ? 'Digite a palavra da nave...' : 'Clique em iniciar treino'"
+          (input)="handleInput($event)"
+        />
+        @if (activeTarget(); as active) {
+          <span class="target-hint mono">
+            <b>ALVO</b>
+            {{ active.word }}
+          </span>
+        } @else {
+          <span class="target-hint mono is-idle">AGUARDANDO</span>
+        }
+      </div>
+    </div>
+
+    <p class="demo-note" appReveal>
+      <span class="chip"><span class="chip-dot"></span> Roda no navegador</span>
+      <span class="chip">Sem instalar</span>
+      <span class="chip">Progresso da demo não é salvo</span>
+    </p>
+
+    <span class="sr-only" aria-live="polite">{{ announcement() }}</span>
+  </div>
+</section>

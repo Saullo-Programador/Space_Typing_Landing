@@ -1,0 +1,43 @@
+<section id="naves" class="ships">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="eyebrow">A frota inimiga</span>
+      <h2 class="section-title">Cada nave testa uma <span class="grad">habilidade diferente</span></h2>
+      <p class="section-sub">
+        Palavras maiores, fragmentos e naves de elite. Conhecer o inimigo é metade da batalha —
+        a outra metade é saber onde estão as teclas.
+      </p>
+    </div>
+
+    <div class="ships-grid">
+      @for (ship of ships; track ship.id; let i = $index) {
+        <article class="ship-card" [style.--accent]="ship.accent" [appReveal]="i * 50">
+          <span class="ship-glow" aria-hidden="true"></span>
+          <div class="ship-top">
+            <span class="ship-index mono">0{{ i + 1 }}</span>
+            <span class="ship-score mono">{{ ship.score }}</span>
+          </div>
+
+          <div class="ship-stage" aria-hidden="true">
+            <span class="stage-ring"></span>
+            <span class="stage-floor"></span>
+            <app-ship-icon [kind]="ship.id" [color]="ship.accent" />
+          </div>
+
+          <div class="ship-info">
+            <span class="ship-label mono">{{ ship.label }}</span>
+            <h3>{{ ship.name }}</h3>
+            <p>{{ ship.description }}</p>
+          </div>
+
+          <div class="ship-foot">
+            <span class="mono">{{ ship.stat }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

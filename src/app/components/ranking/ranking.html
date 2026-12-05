@@ -1,0 +1,100 @@
+<section id="ranking" class="ranking">
+  <div class="container">
+    <div class="ranking-head">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">Ranking local</span>
+        <h2 class="section-title">Dispute com a turma. <span class="grad">Sem sair do PC.</span></h2>
+        <p class="section-sub">
+          Maior pontuação e maior progressão, salvos no computador e atualizados ao final de cada
+          partida. Cada piloto tem seu próprio histórico.
+        </p>
+      </div>
+
+      <div class="leader-card panel" appReveal="100">
+        <span class="leader-crown" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m3 8 4.5 3L12 5l4.5 6L21 8l-2 9H5L3 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M5 20h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="leader-label mono">LÍDER ATUAL</span>
+        <strong class="mono">{{ leader().player }}</strong>
+        <div class="leader-stats">
+          <span><b class="mono">{{ formatScore(leader().score) }}</b> pts</span>
+          <span>fase <b class="mono">{{ leader().phase }}</b></span>
+          <span><b class="mono">{{ leader().accuracy }}%</b> precisão</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ranking-shell panel" appReveal="60">
+      <div class="ranking-toolbar">
+        <div class="ranking-tabs" role="group" aria-label="Categoria do ranking">
+          <button
+            type="button"
+            [class.active]="mode() === 'score'"
+            [attr.aria-pressed]="mode() === 'score'"
+            (click)="setMode('score')"
+          >
+            Maior pontuação
+          </button>
+          <button
+            type="button"
+            [class.active]="mode() === 'progress'"
+            [attr.aria-pressed]="mode() === 'progress'"
+            (click)="setMode('progress')"
+          >
+            Maior progressão
+          </button>
+        </div>
+        <span class="chip"><span class="chip-dot"></span> Dados de demonstração</span>
+      </div>
+
+      <div class="ranking-table">
+        <div class="ranking-row ranking-labels" aria-hidden="true">
+          <span>Pos.</span>
+          <span>Piloto</span>
+          <span>Pontuação</span>
+          <span>Fase</span>
+          <span>Precisão</span>
+          <span>Data</span>
+        </div>
+
+        @for (entry of sorted(); track entry.player; let i = $index) {
+          <div class="ranking-row" [class.podium]="i < 3">
+            <span class="rank mono" [class.gold]="i === 0" [class.silver]="i === 1" [class.bronze]="i === 2">
+              @if (i < 3) {
+                <span class="medal" aria-hidden="true">{{ i + 1 }}</span>
+              } @else {
+                {{ i + 1 }}
+              }
+            </span>
+
+            <span class="player">
+              <span class="avatar" [style.--avatar]="entry.accent">{{ entry.initials }}</span>
+              <span class="player-meta">
+                <strong>{{ entry.player }}</strong>
+                <small>{{ i === 0 ? 'Comandante da frota' : 'Piloto em atividade' }}</small>
+              </span>
+            </span>
+
+            <span class="score mono">{{ formatScore(entry.score) }} <small>pts</small></span>
+            <span class="phase mono">FASE 0{{ entry.phase }}</span>
+            <span class="accuracy mono">{{ entry.accuracy }}%</span>
+            <span class="date mono">{{ entry.date }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="ranking-footer">
+        <span class="mono">ATUALIZADO AO FINAL DE CADA PARTIDA</span>
+        <a href="#baixar">Entre no ranking <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <p class="ranking-note" appReveal>
+      Contas e recordes de demonstração ficam em uma pasta separada dos registros reais. Assim você
+      testa o ranking sem misturar com os dados da turma.
+    </p>
+  </div>
+</section>

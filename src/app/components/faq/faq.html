@@ -1,0 +1,53 @@
+<section id="faq" class="faq">
+  <div class="container faq-grid">
+    <div class="faq-intro">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">Perguntas antes de <span class="grad">decolar</span></h2>
+        <p class="section-sub">
+          O essencial sobre instalação, privacidade, pontuação e uso em sala de aula.
+        </p>
+      </div>
+
+      <div class="faq-cta panel" appReveal="80">
+        <span class="faq-cta-label mono">AINDA EM DÚVIDA?</span>
+        <h3>Experimente antes de baixar.</h3>
+        <p>A demo roda no navegador e mostra a mecânica principal em menos de um minuto.</p>
+        <a class="btn btn-ghost btn-sm" href="#demo">Abrir a demo</a>
+      </div>
+    </div>
+
+    <div class="faq-list" appReveal="60">
+      @for (item of faqs; track item.question; let i = $index) {
+        <div class="faq-item" [class.open]="openIndex() === i">
+          <h3>
+            <button
+              type="button"
+              [attr.aria-expanded]="openIndex() === i"
+              [attr.aria-controls]="'faq-answer-' + i"
+              [id]="'faq-question-' + i"
+              (click)="toggle(i)"
+            >
+              <span>{{ item.question }}</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div
+            class="faq-answer"
+            [id]="'faq-answer-' + i"
+            role="region"
+            [attr.aria-labelledby]="'faq-question-' + i"
+          >
+            <div>
+              <p>{{ item.answer }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

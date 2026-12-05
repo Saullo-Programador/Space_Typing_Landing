@@ -1,0 +1,104 @@
+<section id="fases" class="phases">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="eyebrow">Campanha</span>
+      <h2 class="section-title">Uma fase para cada <span class="grad">nível de piloto</span></h2>
+      <p class="section-sub">
+        A dificuldade cresce com você: palavras mais longas, mais inimigos na tela e menos tempo
+        para pensar. Clique em uma fase para ver o briefing.
+      </p>
+    </div>
+
+    <div class="phases-layout" appReveal="80">
+      <div class="phase-tabs" role="group" aria-label="Selecionar fase">
+        @for (item of phases; track item.n; let i = $index) {
+          <button
+            type="button"
+            class="phase-tab"
+            [class.active]="selected() === i"
+            [style.--accent]="item.accent"
+            [attr.aria-pressed]="selected() === i"
+            (click)="select(i)"
+          >
+            <span class="phase-n mono">FASE 0{{ item.n }}</span>
+            <strong>{{ item.name }}</strong>
+            <span class="phase-tag">{{ item.tagline }}</span>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </button>
+        }
+      </div>
+
+      <div class="phase-panel panel" [style.--accent]="phase().accent">
+        <span class="panel-glow" aria-hidden="true"></span>
+
+        <div class="panel-top">
+          <span class="mono">SETOR 0{{ phase().n }} // {{ phase().tagline }}</span>
+          <span class="chip"><span class="chip-dot"></span> {{ phase().speed }}</span>
+        </div>
+
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker mono">BRIEFING DA FASE</span>
+            <h3>{{ phase().name }}</h3>
+          </div>
+          <span class="phase-badge mono">0{{ phase().n }}/05</span>
+        </div>
+
+        <p class="panel-desc">{{ phase().description }}</p>
+
+        <div class="phase-stats">
+          <div class="phase-stat">
+            <span>Meta de abates</span>
+            <strong class="mono">{{ phase().killsLabel }}</strong>
+          </div>
+          <div class="phase-stat">
+            <span>Palavras</span>
+            <strong class="mono">{{ phase().words }}</strong>
+          </div>
+          <div class="phase-stat">
+            <span>Inimigos simultâneos</span>
+            <strong class="mono">{{ phase().enemies }}</strong>
+          </div>
+          <div class="phase-stat">
+            <span>Naves em cena</span>
+            <strong>{{ phase().ships }}</strong>
+          </div>
+        </div>
+
+        <div class="difficulty">
+          <div class="difficulty-head">
+            <span class="mono">DIFICULDADE</span>
+            <span class="mono">{{ difficulty() }}/5</span>
+          </div>
+          <div class="difficulty-bars" aria-hidden="true">
+            @for (bar of [1, 2, 3, 4, 5]; track bar) {
+              <i [class.on]="bar <= difficulty()"></i>
+            }
+          </div>
+        </div>
+
+        <div class="campaign">
+          <div class="campaign-head">
+            <span class="mono">PROGRESSO DA CAMPANHA</span>
+            <span class="mono">{{ progress() }}%</span>
+          </div>
+          <div class="campaign-bar" aria-hidden="true">
+            <i [style.width.%]="progress()"></i>
+          </div>
+          <div class="campaign-dots" aria-hidden="true">
+            @for (item of phases; track item.n; let i = $index) {
+              <span
+                [class.on]="i <= selected()"
+                [style.--dot]="item.accent"
+              ></span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="phase-note mono" appReveal>
+      FASE 5+ CONTINUA ESCALANDO · MAIS ABATES · MAIS NAVES · MAIS PRESSÃO
+    </p>
+  </div>
+</section>
