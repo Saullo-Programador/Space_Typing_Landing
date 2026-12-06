@@ -39,6 +39,18 @@ testem.log
 /typings
 __screenshots__/
 
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Vercel
+.vercel
+
 # System files
 .DS_Store
 Thumbs.db

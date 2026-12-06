@@ -19,7 +19,7 @@
             </svg>
             <span>
               Baixar para Windows
-              <small class="mono">SpaceTyping.exe · 14,3 MB</small>
+              <small class="mono">SpaceTyping.exe · {{ exeSize }}</small>
             </span>
           </a>
           <a class="btn btn-ghost" href="#faq">Tirar dúvidas</a>
@@ -44,6 +44,25 @@
             por padrão — e você pode escolher outra pasta dentro do jogo.
           </p>
         </div>
+
+        <details class="download-verify">
+          <summary>
+            <span class="mono">VERIFICAR INTEGRIDADE DO ARQUIVO</span>
+            <span class="verify-chevron" aria-hidden="true">+</span>
+          </summary>
+          <div class="verify-body">
+            <p>
+              Confira se o executável é exatamente o que publicamos. O SHA-256 abaixo deve ser
+              idêntico ao do arquivo baixado:
+            </p>
+            <code class="verify-hash mono">{{ exeHash }}</code>
+            <p class="verify-how">No PowerShell, na pasta do download:</p>
+            <pre class="mono"><code>Get-FileHash .\SpaceTyping.exe -Algorithm SHA256</code></pre>
+            <a class="verify-link" href="downloads/SpaceTyping.exe.sha256" download>
+              Baixar arquivo de checksum (.sha256)
+            </a>
+          </div>
+        </details>
       </div>
 
       <aside class="launch-card">
@@ -83,7 +102,7 @@
           </div>
           <div>
             <span class="mono">TAMANHO</span>
-            <strong class="mono">14,3 MB</strong>
+            <strong class="mono">{{ exeSize }}</strong>
           </div>
           <div>
             <span class="mono">SISTEMA</span>

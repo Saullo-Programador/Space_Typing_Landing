@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RevealDirective } from '../../core/reveal.directive';
+import { EXE_SHA256, EXE_SIZE_LABEL } from '../../data/exe-info';
 import { ShipIcon } from '../ship-icon/ship-icon';
 
 @Component({
@@ -8,4 +9,7 @@ import { ShipIcon } from '../ship-icon/ship-icon';
   templateUrl: './download.html',
   styleUrl: './download.css',
 })
-export class Download {}
+export class Download {
+  readonly exeHash = EXE_SHA256;
+  readonly exeSize = EXE_SIZE_LABEL;
+}

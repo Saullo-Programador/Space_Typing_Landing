@@ -126,6 +126,104 @@
   font-size: 10.5px;
 }
 
+/* ---------- Integrity check ---------- */
+
+.download-verify {
+  max-width: 520px;
+  margin-top: 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  background: rgba(5, 8, 20, 0.4);
+}
+
+.download-verify summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 11px;
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.download-verify summary::-webkit-details-marker {
+  display: none;
+}
+
+.download-verify summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.verify-chevron {
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.2s var(--ease);
+}
+
+.download-verify[open] .verify-chevron {
+  transform: rotate(45deg);
+}
+
+.verify-body {
+  padding: 0 16px 16px;
+}
+
+.verify-body p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.verify-hash {
+  display: block;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  border: 1px dashed var(--border-soft);
+  border-radius: 8px;
+  background: rgba(5, 8, 20, 0.65);
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.5;
+  user-select: all;
+}
+
+.verify-how {
+  margin-top: 14px !important;
+}
+
+.verify-body pre {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: rgba(5, 8, 20, 0.65);
+  color: var(--text);
+  font-size: 10px;
+}
+
+.verify-body pre code {
+  font-family: var(--font-mono);
+}
+
+.verify-link {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.verify-link:hover {
+  color: var(--cyan-2);
+}
+
 /* ---------- Launch card ---------- */
 
 .launch-card {
